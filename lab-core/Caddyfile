@@ -1,0 +1,17 @@
+{
+    auto_https off
+    admin off
+    http_port 8080
+}
+http://city.localhost:8080 {
+    respond "Grid lab: grid.city.localhost:8080 and soc.city.localhost:8080" 200
+}
+http://auth.city.localhost:8080 {
+    reverse_proxy passport:8080
+}
+http://grid.city.localhost:8080 {
+    reverse_proxy grid:8000
+}
+http://soc.city.localhost:8080 {
+    reverse_proxy soc:8000
+}

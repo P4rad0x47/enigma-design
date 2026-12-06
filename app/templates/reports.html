@@ -1,0 +1,26 @@
+{% extends 'city_base.html' %}
+{% block content %}
+<h1>Заявки об отключениях</h1>
+<form method="post" action="{{ url_for('reports.collection') }}">
+  {% include '_report_fields.html' %}
+  <button>Подать заявку</button>
+</form>
+<h2>Мои заявки</h2>
+{% if rows %}
+<table>
+  <thead><tr><th>Номер</th><th>Квартал</th><th>Проблема</th><th>Обновлено (UTC)</th></tr></thead>
+  <tbody>
+  {% for row in rows %}
+    <tr>
+      <td><a href="{{ url_for('reports.item', report_id=row['id']) }}">№ {{ row['id'] }}</a></td>
+      <td>{{ config.GRID_QUARTERS[row['quarter']] }}</td>
+      <td>{{ categories[row['category']] }}</td>
+      <td>{{ row['updated_at'] }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p>У вас пока нет заявок.</p>
+{% endif %}
+{% endblock %}

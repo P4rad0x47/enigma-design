@@ -1,0 +1,26 @@
+{% extends 'city_base.html' %}
+{% block content %}
+<h1>Пульт диспетчера</h1>
+<table>
+  <tr><th>Квартал</th><th>Питание</th><th>Сумма показаний, кВт·ч</th><th>Обновлено</th>{% if has_role('диспетчер') %}<th>Команда</th>{% endif %}</tr>
+  {% for q in quarters %}
+  <tr>
+    <td>{{ q['name'] }}</td>
+    <td><span class="tag">{{ 'включено' if q['powered'] else 'ОТКЛЮЧЕНО' }}</span></td>
+    <td>{{ q['total'] }}</td>
+    <td>{{ q['updated'] or '—' }}</td>
+    {% if has_role('диспетчер') %}
+    <td>
+      <form method="post" action="{{ url_for('power', code=q['code']) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input type="hidden" name="action" value="{{ 'off' if q['powered'] else 'on' }}">
+        <input name="reason" placeholder="причина" required minlength="5" maxlength="300">
+        <button {% if q['powered'] %}class="danger"{% endif %}>{{ 'Отключить квартал' if q['powered'] else 'Включить' }}</button>
+      </form>
+    </td>
+    {% endif %}
+  </tr>
+  {% endfor %}
+</table>
+{% if not has_role('диспетчер') %}<p class="muted">Команды доступны только роли «диспетчер».</p>{% endif %}
+{% endblock %}

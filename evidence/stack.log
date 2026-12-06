@@ -1,0 +1,418 @@
+Created local .env with random credentials; values are not printed.
+#1 [internal] load local bake definitions
+#1 reading from stdin 394B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 1.08kB done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.12.16-slim-bookworm
+#3 ...
+
+#4 [auth] library/python:pull token for registry-1.docker.io
+#4 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.12.16-slim-bookworm
+#3 DONE 0.9s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 109B done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 45.91kB done
+#6 DONE 0.0s
+
+#7 [1/8] FROM docker.io/library/python:3.12.16-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64
+#7 resolve docker.io/library/python:3.12.16-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64 done
+#7 sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64 6.55kB / 6.55kB done
+#7 sha256:1475c4f5b6bcb7d35e57661d6f5d7429ec4041275633c15f2b49350ac898276d 1.75kB / 1.75kB done
+#7 sha256:f4a31709c79ea38eafccf1234211e87d36625b5f9752d3df28319b43b48c0f23 5.68kB / 5.68kB done
+#7 sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4 0B / 28.25MB 0.1s
+#7 sha256:38f2d47d8c02a8b2c0f46dc00c861a3b89c027ec20b2e590d3450602712e0c21 0B / 3.34MB 0.1s
+#7 sha256:35c1cb66845b3aef2b1ae2be2e19f9dac3d5f1e270939a83ced7cb1824b99e8f 0B / 13.68MB 0.1s
+#7 sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4 24.12MB / 28.25MB 0.2s
+#7 extracting sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4
+#7 sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4 28.25MB / 28.25MB 0.2s done
+#7 sha256:38f2d47d8c02a8b2c0f46dc00c861a3b89c027ec20b2e590d3450602712e0c21 3.34MB / 3.34MB 0.2s done
+#7 sha256:35c1cb66845b3aef2b1ae2be2e19f9dac3d5f1e270939a83ced7cb1824b99e8f 13.68MB / 13.68MB 0.3s done
+#7 sha256:700042941e8d4889ec9caa986c482ca1b8a4f738fba14472a8af8f7f178ea8cf 0B / 248B 0.3s
+#7 sha256:700042941e8d4889ec9caa986c482ca1b8a4f738fba14472a8af8f7f178ea8cf 248B / 248B 0.3s done
+#7 extracting sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4 1.1s done
+#7 extracting sha256:38f2d47d8c02a8b2c0f46dc00c861a3b89c027ec20b2e590d3450602712e0c21 0.1s
+#7 extracting sha256:38f2d47d8c02a8b2c0f46dc00c861a3b89c027ec20b2e590d3450602712e0c21 0.1s done
+#7 extracting sha256:35c1cb66845b3aef2b1ae2be2e19f9dac3d5f1e270939a83ced7cb1824b99e8f
+#7 extracting sha256:35c1cb66845b3aef2b1ae2be2e19f9dac3d5f1e270939a83ced7cb1824b99e8f 0.6s done
+#7 extracting sha256:700042941e8d4889ec9caa986c482ca1b8a4f738fba14472a8af8f7f178ea8cf
+#7 extracting sha256:700042941e8d4889ec9caa986c482ca1b8a4f738fba14472a8af8f7f178ea8cf done
+#7 DONE 2.3s
+
+#8 [2/8] RUN groupadd --gid 10001 appuser     && useradd --uid 10001 --gid 10001 --no-create-home --shell /usr/sbin/nologin appuser
+#8 DONE 0.2s
+
+#9 [3/8] WORKDIR /app
+#9 DONE 0.0s
+
+#10 [4/8] COPY requirements.txt .
+#10 DONE 0.0s
+
+#11 [5/8] RUN pip install --no-cache-dir -r requirements.txt
+#11 1.603 Collecting authlib==1.9.6 (from -r requirements.txt (line 1))
+#11 1.654   Downloading authlib-1.9.6-py2.py3-none-any.whl.metadata (10 kB)
+#11 1.666 Collecting blinker==1.9.0 (from -r requirements.txt (line 2))
+#11 1.673   Downloading blinker-1.9.0-py3-none-any.whl.metadata (1.6 kB)
+#11 1.695 Collecting certifi==2026.10.23 (from -r requirements.txt (line 3))
+#11 1.702   Downloading certifi-2026.10.23-py3-none-any.whl.metadata (2.5 kB)
+#11 1.803 Collecting cffi==2.1.1 (from -r requirements.txt (line 4))
+#11 1.810   Downloading cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.5 kB)
+#11 1.949 Collecting charset-normalizer==3.5.2 (from -r requirements.txt (line 5))
+#11 1.956   Downloading charset_normalizer-3.5.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (46 kB)
+#11 1.983 Collecting click==8.5.1 (from -r requirements.txt (line 6))
+#11 1.990   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+#11 2.177 Collecting cryptography==50.0.2 (from -r requirements.txt (line 7))
+#11 2.184   Downloading cryptography-50.0.2-cp311-abi3-manylinux_2_34_x86_64.whl.metadata (4.4 kB)
+#11 2.202 Collecting flask==3.1.3 (from -r requirements.txt (line 8))
+#11 2.210   Downloading flask-3.1.3-py3-none-any.whl.metadata (3.2 kB)
+#11 2.225 Collecting flask-wtf==1.3.0 (from -r requirements.txt (line 9))
+#11 2.232   Downloading flask_wtf-1.3.0-py3-none-any.whl.metadata (3.4 kB)
+#11 2.252 Collecting gunicorn==27.0.1 (from -r requirements.txt (line 10))
+#11 2.259   Downloading gunicorn-27.0.1-py3-none-any.whl.metadata (5.6 kB)
+#11 2.277 Collecting idna==3.20 (from -r requirements.txt (line 11))
+#11 2.284   Downloading idna-3.20-py3-none-any.whl.metadata (7.2 kB)
+#11 2.297 Collecting itsdangerous==2.2.0 (from -r requirements.txt (line 12))
+#11 2.304   Downloading itsdangerous-2.2.0-py3-none-any.whl.metadata (1.9 kB)
+#11 2.319 Collecting jinja2==3.1.6 (from -r requirements.txt (line 13))
+#11 2.326   Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+#11 2.344 Collecting joserfc==1.8.0 (from -r requirements.txt (line 14))
+#11 2.350   Downloading joserfc-1.8.0-py3-none-any.whl.metadata (3.1 kB)
+#11 2.402 Collecting markupsafe==3.0.4 (from -r requirements.txt (line 15))
+#11 2.409   Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+#11 2.421 Collecting nats-py==2.16.0 (from -r requirements.txt (line 16))
+#11 2.428   Downloading nats_py-2.16.0-py3-none-any.whl.metadata (8.0 kB)
+#11 2.446 Collecting packaging==26.3 (from -r requirements.txt (line 17))
+#11 2.453   Downloading packaging-26.3-py3-none-any.whl.metadata (3.5 kB)
+#11 2.465 Collecting pycparser==3.12 (from -r requirements.txt (line 18))
+#11 2.471   Downloading pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)
+#11 2.499 Collecting requests==2.34.2 (from -r requirements.txt (line 19))
+#11 2.506   Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+#11 2.532 Collecting urllib3==2.8.0 (from -r requirements.txt (line 20))
+#11 2.539   Downloading urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+#11 2.563 Collecting werkzeug==3.1.9 (from -r requirements.txt (line 21))
+#11 2.570   Downloading werkzeug-3.1.9-py3-none-any.whl.metadata (4.1 kB)
+#11 2.584 Collecting wtforms==3.3.2 (from -r requirements.txt (line 22))
+#11 2.591   Downloading wtforms-3.3.2-py3-none-any.whl.metadata (5.1 kB)
+#11 2.679 Downloading authlib-1.9.6-py2.py3-none-any.whl (267 kB)
+#11 2.696 Downloading blinker-1.9.0-py3-none-any.whl (8.5 kB)
+#11 2.703 Downloading certifi-2026.10.23-py3-none-any.whl (135 kB)
+#11 2.710 Downloading cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (221 kB)
+#11 2.718 Downloading charset_normalizer-3.5.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (257 kB)
+#11 2.725 Downloading click-8.5.1-py3-none-any.whl (126 kB)
+#11 2.733 Downloading cryptography-50.0.2-cp311-abi3-manylinux_2_34_x86_64.whl (4.8 MB)
+#11 2.751    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.8/4.8 MB 290.7 MB/s eta 0:00:00
+#11 2.758 Downloading flask-3.1.3-py3-none-any.whl (103 kB)
+#11 2.765 Downloading flask_wtf-1.3.0-py3-none-any.whl (13 kB)
+#11 2.772 Downloading gunicorn-27.0.1-py3-none-any.whl (263 kB)
+#11 2.779 Downloading idna-3.20-py3-none-any.whl (69 kB)
+#11 2.786 Downloading itsdangerous-2.2.0-py3-none-any.whl (16 kB)
+#11 2.792 Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+#11 2.800 Downloading joserfc-1.8.0-py3-none-any.whl (73 kB)
+#11 2.807 Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+#11 2.814 Downloading nats_py-2.16.0-py3-none-any.whl (93 kB)
+#11 2.821 Downloading packaging-26.3-py3-none-any.whl (129 kB)
+#11 2.828 Downloading pycparser-3.12-py3-none-any.whl (62 kB)
+#11 2.835 Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+#11 2.842 Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+#11 2.849 Downloading werkzeug-3.1.9-py3-none-any.whl (228 kB)
+#11 2.856 Downloading wtforms-3.3.2-py3-none-any.whl (172 kB)
+#11 2.918 Installing collected packages: urllib3, pycparser, packaging, nats-py, markupsafe, itsdangerous, idna, gunicorn, click, charset-normalizer, certifi, blinker, wtforms, werkzeug, requests, jinja2, cffi, flask, cryptography, joserfc, flask-wtf, authlib
+#11 4.411 Successfully installed authlib-1.9.6 blinker-1.9.0 certifi-2026.10.23 cffi-2.1.1 charset-normalizer-3.5.2 click-8.5.1 cryptography-50.0.2 flask-3.1.3 flask-wtf-1.3.0 gunicorn-27.0.1 idna-3.20 itsdangerous-2.2.0 jinja2-3.1.6 joserfc-1.8.0 markupsafe-3.0.4 nats-py-2.16.0 packaging-26.3 pycparser-3.12 requests-2.34.2 urllib3-2.8.0 werkzeug-3.1.9 wtforms-3.3.2
+#11 4.412 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#11 4.529 
+#11 4.529 [notice] A new release of pip is available: 25.0.1 -> 26.3
+#11 4.529 [notice] To update, run: pip install --upgrade pip
+#11 DONE 4.7s
+
+#12 [6/8] COPY citykit ./citykit
+#12 DONE 0.0s
+
+#13 [7/8] COPY app ./app
+#13 DONE 0.0s
+
+#14 [8/8] RUN install -d -o 10001 -g 10001 -m 0750 /data
+#14 DONE 0.1s
+
+#15 exporting to image
+#15 exporting layers
+#15 exporting layers 1.0s done
+#15 writing image sha256:0e1b8338bc32286f6298451c8dded8536b8fb2dfeffab73b3168caa371f8d8b2 done
+#15 naming to docker.io/library/grid-lab-web:verified done
+#15 DONE 1.0s
+
+#16 resolving provenance for metadata file
+#16 DONE 0.0s
+ web  Built
+ gateway Pulling 
+ passport Pulling 
+ transport Pulling 
+ d49a2dee86fb Already exists 
+ 08267b6ab21b Pulling fs layer 
+ 252dbe15f747 Pulling fs layer 
+ a9d9eb83cd84 Pulling fs layer 
+ 63b69af3dc55 Pulling fs layer 
+ 60177795cab3 Pulling fs layer 
+ 6ccef1045412 Pulling fs layer 
+ b44c500748de Pulling fs layer 
+ 4f4fb700ef54 Pulling fs layer 
+ 63b69af3dc55 Waiting 
+ 60177795cab3 Waiting 
+ b44c500748de Waiting 
+ 6ccef1045412 Waiting 
+ 4f4fb700ef54 Waiting 
+ f85b91ff2bfd Pulling fs layer 
+ e3a2c2426f91 Pulling fs layer 
+ fc9beb5ca6a3 Pulling fs layer 
+ d6ea156ac0fb Pulling fs layer 
+ 11dfa8a13442 Pulling fs layer 
+ f85b91ff2bfd Waiting 
+ e3a2c2426f91 Waiting 
+ d6ea156ac0fb Waiting 
+ 11dfa8a13442 Waiting 
+ fc9beb5ca6a3 Waiting 
+ 252dbe15f747 Downloading [==================================================>]     560B/560B
+ 252dbe15f747 Verifying Checksum 
+ 252dbe15f747 Download complete 
+ a9d9eb83cd84 Downloading [==================================================>]     408B/408B
+ a9d9eb83cd84 Verifying Checksum 
+ a9d9eb83cd84 Download complete 
+ 08267b6ab21b Downloading [>                                                  ]  81.28kB/6.637MB
+ 08267b6ab21b Verifying Checksum 
+ 08267b6ab21b Download complete 
+ 08267b6ab21b Extracting [>                                                  ]   98.3kB/6.637MB
+ 08267b6ab21b Extracting [================================>                  ]  4.325MB/6.637MB
+ 60177795cab3 Downloading [>                                                  ]  3.457kB/343.6kB
+ 63b69af3dc55 Downloading [>                                                  ]  48.51kB/3.614MB
+ 08267b6ab21b Extracting [==================================================>]  6.637MB/6.637MB
+ 60177795cab3 Verifying Checksum 
+ 60177795cab3 Download complete 
+ 6ccef1045412 Downloading [=======================>                           ]  3.502kB/7.451kB
+ 6ccef1045412 Downloading [==================================================>]  7.451kB/7.451kB
+ 6ccef1045412 Verifying Checksum 
+ 6ccef1045412 Download complete 
+ 63b69af3dc55 Verifying Checksum 
+ 63b69af3dc55 Download complete 
+ 63b69af3dc55 Extracting [>                                                  ]  65.54kB/3.614MB
+ 63b69af3dc55 Extracting [==================================================>]  3.614MB/3.614MB
+ 63b69af3dc55 Pull complete 
+ 60177795cab3 Extracting [====>                                              ]  32.77kB/343.6kB
+ 08267b6ab21b Pull complete 
+ 252dbe15f747 Extracting [==================================================>]     560B/560B
+ 252dbe15f747 Extracting [==================================================>]     560B/560B
+ 252dbe15f747 Pull complete 
+ a9d9eb83cd84 Extracting [==================================================>]     408B/408B
+ a9d9eb83cd84 Extracting [==================================================>]     408B/408B
+ a9d9eb83cd84 Pull complete 
+ transport Pulled 
+ 60177795cab3 Extracting [==================================================>]  343.6kB/343.6kB
+ 60177795cab3 Extracting [==================================================>]  343.6kB/343.6kB
+ b44c500748de Downloading [>                                                  ]  146.8kB/14.64MB
+ 4f4fb700ef54 Download complete 
+ 60177795cab3 Pull complete 
+ 6ccef1045412 Extracting [==================================================>]  7.451kB/7.451kB
+ 6ccef1045412 Extracting [==================================================>]  7.451kB/7.451kB
+ 6ccef1045412 Pull complete 
+ b44c500748de Verifying Checksum 
+ b44c500748de Download complete 
+ b44c500748de Extracting [>                                                  ]  163.8kB/14.64MB
+ f85b91ff2bfd Downloading [>                                                  ]   75.3kB/7.258MB
+ b44c500748de Extracting [===========================>                       ]  8.028MB/14.64MB
+ f85b91ff2bfd Downloading [============>                                      ]  1.863MB/7.258MB
+ f85b91ff2bfd Verifying Checksum 
+ f85b91ff2bfd Download complete 
+ f85b91ff2bfd Extracting [>                                                  ]   98.3kB/7.258MB
+ b44c500748de Extracting [==================================================>]  14.64MB/14.64MB
+ e3a2c2426f91 Downloading [==================================================>]     434B/434B
+ e3a2c2426f91 Verifying Checksum 
+ e3a2c2426f91 Download complete 
+ b44c500748de Pull complete 
+ 4f4fb700ef54 Extracting [==================================================>]      32B/32B
+ 4f4fb700ef54 Extracting [==================================================>]      32B/32B
+ 4f4fb700ef54 Pull complete 
+ gateway Pulled 
+ f85b91ff2bfd Extracting [==============>                                    ]  2.064MB/7.258MB
+ fc9beb5ca6a3 Downloading [>                                                  ]  532.2kB/83.76MB
+ f85b91ff2bfd Extracting [============================================>      ]  6.488MB/7.258MB
+ f85b91ff2bfd Extracting [==================================================>]  7.258MB/7.258MB
+ f85b91ff2bfd Extracting [==================================================>]  7.258MB/7.258MB
+ f85b91ff2bfd Pull complete 
+ e3a2c2426f91 Extracting [==================================================>]     434B/434B
+ fc9beb5ca6a3 Downloading [=====>                                             ]  8.485MB/83.76MB
+ e3a2c2426f91 Extracting [==================================================>]     434B/434B
+ 11dfa8a13442 Downloading [==================================================>]     549B/549B
+ 11dfa8a13442 Verifying Checksum 
+ 11dfa8a13442 Download complete 
+ e3a2c2426f91 Pull complete 
+ d6ea156ac0fb Downloading [>                                                  ]  528.2kB/146.7MB
+ fc9beb5ca6a3 Downloading [==============>                                    ]  24.93MB/83.76MB
+ d6ea156ac0fb Downloading [==>                                                ]  8.485MB/146.7MB
+ fc9beb5ca6a3 Downloading [========================>                          ]  41.39MB/83.76MB
+ d6ea156ac0fb Downloading [========>                                          ]  24.93MB/146.7MB
+ fc9beb5ca6a3 Downloading [==================================>                ]  57.86MB/83.76MB
+ d6ea156ac0fb Downloading [==============>                                    ]  41.39MB/146.7MB
+ fc9beb5ca6a3 Downloading [============================================>      ]  73.77MB/83.76MB
+ fc9beb5ca6a3 Verifying Checksum 
+ fc9beb5ca6a3 Download complete 
+ d6ea156ac0fb Downloading [===================>                               ]  57.86MB/146.7MB
+ fc9beb5ca6a3 Extracting [>                                                  ]  557.1kB/83.76MB
+ d6ea156ac0fb Downloading [=========================>                         ]   74.3MB/146.7MB
+ fc9beb5ca6a3 Extracting [>                                                  ]  1.671MB/83.76MB
+ d6ea156ac0fb Downloading [==============================>                    ]  90.78MB/146.7MB
+ fc9beb5ca6a3 Extracting [=>                                                 ]  2.785MB/83.76MB
+ d6ea156ac0fb Downloading [====================================>              ]  107.2MB/146.7MB
+ fc9beb5ca6a3 Extracting [=====>                                             ]  10.03MB/83.76MB
+ d6ea156ac0fb Downloading [==========================================>        ]  123.7MB/146.7MB
+ fc9beb5ca6a3 Extracting [==========>                                        ]  17.83MB/83.76MB
+ d6ea156ac0fb Downloading [===============================================>   ]  139.1MB/146.7MB
+ fc9beb5ca6a3 Extracting [===============>                                   ]  25.62MB/83.76MB
+ d6ea156ac0fb Verifying Checksum 
+ d6ea156ac0fb Download complete 
+ fc9beb5ca6a3 Extracting [====================>                              ]  33.98MB/83.76MB
+ fc9beb5ca6a3 Extracting [=========================>                         ]  42.34MB/83.76MB
+ fc9beb5ca6a3 Extracting [==============================>                    ]  50.69MB/83.76MB
+ fc9beb5ca6a3 Extracting [==================================>                ]  58.49MB/83.76MB
+ fc9beb5ca6a3 Extracting [=======================================>           ]  66.29MB/83.76MB
+ fc9beb5ca6a3 Extracting [============================================>      ]  74.65MB/83.76MB
+ fc9beb5ca6a3 Extracting [=============================================>     ]  76.87MB/83.76MB
+ fc9beb5ca6a3 Extracting [===============================================>   ]  80.22MB/83.76MB
+ fc9beb5ca6a3 Extracting [================================================>  ]  81.89MB/83.76MB
+ fc9beb5ca6a3 Extracting [==================================================>]  83.76MB/83.76MB
+ fc9beb5ca6a3 Pull complete 
+ d6ea156ac0fb Extracting [>                                                  ]  557.1kB/146.7MB
+ d6ea156ac0fb Extracting [======>                                            ]  17.83MB/146.7MB
+ d6ea156ac0fb Extracting [============>                                      ]  37.32MB/146.7MB
+ d6ea156ac0fb Extracting [==================>                                ]  54.03MB/146.7MB
+ d6ea156ac0fb Extracting [========================>                          ]  72.42MB/146.7MB
+ d6ea156ac0fb Extracting [================================>                  ]  94.14MB/146.7MB
+ d6ea156ac0fb Extracting [=======================================>           ]  115.9MB/146.7MB
+ d6ea156ac0fb Extracting [================================================>  ]    142MB/146.7MB
+ d6ea156ac0fb Extracting [==================================================>]  146.7MB/146.7MB
+ d6ea156ac0fb Pull complete 
+ 11dfa8a13442 Extracting [==================================================>]     549B/549B
+ 11dfa8a13442 Extracting [==================================================>]     549B/549B
+ 11dfa8a13442 Pull complete 
+ passport Pulled 
+ Network grid-ci_city  Creating
+ Network grid-ci_city  Created
+ Network grid-ci_internal  Creating
+ Network grid-ci_internal  Created
+ Volume "grid-ci_passport-data"  Creating
+ Volume "grid-ci_passport-data"  Created
+ Volume "grid-ci_data"  Creating
+ Volume "grid-ci_data"  Created
+ Volume "grid-ci_soc-data"  Creating
+ Volume "grid-ci_soc-data"  Created
+ Container grid-ci-gateway-1  Creating
+ Container grid-ci-transport-1  Creating
+ Container grid-ci-passport-1  Creating
+ Container grid-ci-gateway-1  Created
+ Container grid-ci-passport-1  Created
+ Container grid-ci-transport-1  Created
+ Container grid-ci-web-1  Creating
+ Container grid-ci-web-1  Created
+ Container grid-ci-meters-1  Creating
+ Container grid-ci-soc-1  Creating
+ Container grid-ci-soc-1  Created
+ Container grid-ci-meters-1  Created
+ Container grid-ci-transport-1  Starting
+ Container grid-ci-passport-1  Starting
+ Container grid-ci-gateway-1  Starting
+ Container grid-ci-passport-1  Started
+ Container grid-ci-transport-1  Started
+ Container grid-ci-web-1  Starting
+ Container grid-ci-gateway-1  Started
+ Container grid-ci-web-1  Started
+ Container grid-ci-meters-1  Starting
+ Container grid-ci-soc-1  Starting
+ Container grid-ci-soc-1  Started
+ Container grid-ci-meters-1  Started
+{"status":"ok"}
+=== CLEAN_START_AND_PORTS ===
+NAME                  IMAGE                            COMMAND                  SERVICE     CREATED         STATUS                           PORTS
+grid-ci-gateway-1     caddy:2.8-alpine                 "caddy run --config …"   gateway     2 seconds ago   Up 1 second                      80/tcp, 443/tcp, 2019/tcp, 443/udp, 127.0.0.1:8080->8080/tcp
+grid-ci-meters-1      grid-lab-web:verified            "python -m app.meters"   meters      2 seconds ago   Up 1 second                      8000/tcp
+grid-ci-passport-1    quay.io/keycloak/keycloak:26.0   "/opt/keycloak/bin/k…"   passport    2 seconds ago   Up 1 second                      8080/tcp, 8443/tcp, 9000/tcp
+grid-ci-soc-1         grid-lab-web:verified            "gunicorn --workers …"   soc         2 seconds ago   Up 1 second (health: starting)   8000/tcp
+grid-ci-transport-1   nats:2.10-alpine                 "docker-entrypoint.s…"   transport   2 seconds ago   Up 1 second                      4222/tcp, 6222/tcp, 8222/tcp
+grid-ci-web-1         grid-lab-web:verified            "gunicorn --workers …"   web         2 seconds ago   Up 1 second (health: starting)   8000/tcp
+PASS only gateway publishes 127.0.0.1:8080
+=== USERS_AND_DATA_PERMISSIONS ===
+uid=10001(appuser) gid=10001(appuser) groups=10001(appuser)
+uid=10001(appuser) gid=10001(appuser) groups=10001(appuser)
+uid=10001(appuser) gid=10001(appuser) groups=10001(appuser)
+data=750 owner=10001:10001
+Python 3.12.16
+gunicorn (version 27.0.1)
+=== KEYCLOAK_DISCOVERY ===
+PASS actual Keycloak discovery
+ Container grid-ci-meters-1  Stopping
+ Container grid-ci-meters-1  Stopped
+PASS real Chromium OIDC login: ivanov -> grid
+PASS real Chromium OIDC login: petrova -> grid
+PASS real Chromium OIDC login: dispatcher -> grid
+PASS authenticated session from real Chromium/Keycloak login: ivanov
+PASS authenticated session from real Chromium/Keycloak login: petrova
+PASS authenticated session from real Chromium/Keycloak login: dispatcher
+PASS reports: create=303, owner=200, other=404; journal resident=403, dispatcher=200
+PASS power command: resident=403, no CSRF=400, dispatcher=302, recorded actor=dispatcher
+PASS meter API: missing token=403, valid reading=200, backward reading=422
+HTTP_REGRESSION_COMPLETE
+ Container grid-ci-meters-1  Starting
+ Container grid-ci-meters-1  Started
+=== LIVE_NATS_AND_SOC ===
+PASS SOC: grid logs=42; grid_alarm alerts=1
+Grid received SOC incidents: 1
+PASS real Chromium OIDC login: dispatcher -> grid
+PASS real Chromium OIDC login: analyst -> soc
+PASS actual application screenshots and unmodified CI-output rendering captured
+NAME                  IMAGE                            COMMAND                  SERVICE     CREATED          STATUS                    PORTS
+grid-ci-gateway-1     caddy:2.8-alpine                 "caddy run --config …"   gateway     43 seconds ago   Up 42 seconds             80/tcp, 443/tcp, 2019/tcp, 443/udp, 127.0.0.1:8080->8080/tcp
+grid-ci-meters-1      grid-lab-web:verified            "python -m app.meters"   meters      43 seconds ago   Up 2 seconds              8000/tcp
+grid-ci-passport-1    quay.io/keycloak/keycloak:26.0   "/opt/keycloak/bin/k…"   passport    43 seconds ago   Up 42 seconds             8080/tcp, 8443/tcp, 9000/tcp
+grid-ci-soc-1         grid-lab-web:verified            "gunicorn --workers …"   soc         43 seconds ago   Up 42 seconds (healthy)   8000/tcp
+grid-ci-transport-1   nats:2.10-alpine                 "docker-entrypoint.s…"   transport   43 seconds ago   Up 42 seconds             4222/tcp, 6222/tcp, 8222/tcp
+grid-ci-web-1         grid-lab-web:verified            "gunicorn --workers …"   web         43 seconds ago   Up 42 seconds (healthy)   8000/tcp
+STACK_VERIFICATION_SUCCESS
+ Container grid-ci-gateway-1  Stopping
+ Container grid-ci-soc-1  Stopping
+ Container grid-ci-meters-1  Stopping
+ Container grid-ci-gateway-1  Stopped
+ Container grid-ci-gateway-1  Removing
+ Container grid-ci-gateway-1  Removed
+ Container grid-ci-soc-1  Stopped
+ Container grid-ci-soc-1  Removing
+ Container grid-ci-soc-1  Removed
+ Container grid-ci-meters-1  Stopped
+ Container grid-ci-meters-1  Removing
+ Container grid-ci-meters-1  Removed
+ Container grid-ci-web-1  Stopping
+ Container grid-ci-web-1  Stopped
+ Container grid-ci-web-1  Removing
+ Container grid-ci-web-1  Removed
+ Container grid-ci-passport-1  Stopping
+ Container grid-ci-transport-1  Stopping
+ Container grid-ci-transport-1  Stopped
+ Container grid-ci-transport-1  Removing
+ Container grid-ci-transport-1  Removed
+ Container grid-ci-passport-1  Stopped
+ Container grid-ci-passport-1  Removing
+ Container grid-ci-passport-1  Removed
+ Volume grid-ci_data  Removing
+ Network grid-ci_city  Removing
+ Network grid-ci_internal  Removing
+ Volume grid-ci_soc-data  Removing
+ Volume grid-ci_passport-data  Removing
+ Volume grid-ci_passport-data  Removed
+ Volume grid-ci_data  Removed
+ Volume grid-ci_soc-data  Removed
+ Network grid-ci_city  Removed
+ Network grid-ci_internal  Removed

@@ -1,0 +1,10 @@
+{% extends 'city_base.html' %}
+{% block content %}
+<p><a href="{{ url_for('reports.collection') }}">Мои заявки</a></p>
+<h1>Заявка № {{ report['id'] }}</h1>
+<p>Обновлено (UTC) {{ report['updated_at'] }}</p>
+<form method="post" action="{{ url_for('reports.item', report_id=report['id']) }}">
+  {% include '_report_fields.html' %}
+  <button>Сохранить изменения</button>
+</form>
+{% endblock %}

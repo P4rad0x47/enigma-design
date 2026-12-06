@@ -1,0 +1,17 @@
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<p>
+  <label for="quarter">Квартал</label>
+  <select id="quarter" name="quarter" required>
+    {% for code, name in config.GRID_QUARTERS.items() %}
+    <option value="{{ code }}"{% if report and report['quarter'] == code %} selected{% endif %}>{{ name }}</option>
+    {% endfor %}
+  </select>
+</p>
+<p>
+  <label for="category">Проблема</label>
+  <select id="category" name="category" required>
+    {% for code, label in categories.items() %}
+    <option value="{{ code }}"{% if report and report['category'] == code %} selected{% endif %}>{{ label }}</option>
+    {% endfor %}
+  </select>
+</p>
