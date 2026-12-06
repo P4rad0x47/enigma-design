@@ -1,0 +1,84 @@
+name: Verify grid labs 7 and 8
+on:
+  push:
+    branches: [course-grid-lab-20261206]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Unit tests on pinned dependencies
+        run: |
+          mkdir -p evidence
+          python -m pip install -r requirements-dev.txt
+          set -o pipefail
+          python -m pytest -q -p no:cacheprovider | tee evidence/pytest.txt
+      - name: Search current files and new commit for secrets
+        env:
+          BASE_SHA: ${{ github.event.before }}
+        run: |
+          set -o pipefail
+          docker run --rm -v "$PWD:/repo" ghcr.io/gitleaks/gitleaks:v8.30.1 dir /repo --redact --no-banner |& tee evidence/gitleaks-files.txt
+          set -o pipefail
+          docker run --rm -v "$PWD:/repo" ghcr.io/gitleaks/gitleaks:v8.30.1 git /repo --log-opts="$BASE_SHA..HEAD" --redact --no-banner |& tee evidence/gitleaks-commit.txt
+      - name: Build exact Dockerfile and exercise whole city
+        run: bash scripts/verify_stack.sh
+      - name: Save actual verification output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: grid-verification
+          path: evidence/
+          retention-days: 30
+
+  snapshot:
+    needs: verify
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          name: grid-verification
+          path: evidence/
+      - name: Create isolated snapshot history and tag
+        env:
+          RUN_URL: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          test -z "$(git ls-remote --tags origin refs/tags/snapshot-v1.0)"
+          git config user.name 'Danil'
+          git config user.email 'danil@users.noreply.github.com'
+          printf 'Verified source: %s\nActual run: %s\n' "$GITHUB_SHA" "$RUN_URL" > evidence/VERIFIED.txt
+          sed -i 's/- \[ \] CI:/- [x] CI:/' CHECKLIST.md
+          git checkout --orphan grid-snapshot-export
+          git add -A
+          git commit -m 'Freeze verified grid snapshot with independent CI evidence'
+          git tag -a snapshot-v1.0 -m 'Grid lab snapshot: clean Docker build, OIDC, roles, NATS and SOC checked'
+          docker run --rm -v "$PWD:/repo" ghcr.io/gitleaks/gitleaks:v8.30.1 git /repo --log-opts=snapshot-v1.0 --redact --no-banner
+          git bundle create district-grid.bundle snapshot-v1.0
+          git bundle verify district-grid.bundle
+          git archive --format=zip --prefix=district-grid/ --output=district-grid-source.zip snapshot-v1.0
+          git push origin refs/tags/snapshot-v1.0
+      - uses: actions/upload-artifact@v4
+        with:
+          name: grid-snapshot-v1.0
+          path: |
+            district-grid.bundle
+            district-grid-source.zip
+            evidence/
+          retention-days: 30

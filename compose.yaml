@@ -1,0 +1,60 @@
+# Район 6 — Энергосеть. Запуск: docker compose up --build -d
+# Сначала должно быть запущено ядро города (папка city-core), см. README.
+name: d6-grid
+
+services:
+  web:
+    build: .
+    environment:
+      DATA_DIR: /data
+      SECRET_KEY: ${SECRET_KEY:?задайте SECRET_KEY в файле .env}
+      PUBLIC_URL: ${PUBLIC_URL:-http://grid.city.localhost:8080}
+      OIDC_ISSUER: ${OIDC_ISSUER:-}
+      OIDC_CLIENT_ID: ${OIDC_CLIENT_ID:-grid}
+      OIDC_CLIENT_SECRET: ${OIDC_CLIENT_SECRET:?задайте OIDC_CLIENT_SECRET в файле .env}
+      NATS_URL: ${NATS_URL:-}
+      NATS_TOKEN: ${NATS_TOKEN:-}
+      COOKIE_SECURE: ${COOKIE_SECURE:-0}
+      # Секрет счётчиков: должен совпадать у web и meters (берётся из .env)
+      METER_TOKEN: ${METER_TOKEN:?задайте METER_TOKEN в файле .env}
+    volumes:
+      - data:/data           # база района (SQLite) переживает перезапуск
+    # Порт наружу НЕ публикуется: в район ходят только через Шлюз (http://grid.city.localhost:8080)
+    read_only: true          # файловая система контейнера только для чтения
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]          # без лишних привилегий ядра
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 256m
+    networks:
+      city:
+        aliases: [grid]   # по этому имени Шлюз находит район
+      internal: {}
+    restart: unless-stopped
+
+  # Эмулятор счётчиков: тот же образ, другая команда. Шлёт показания в web раз в 10 секунд.
+  meters:
+    build: .
+    command: ["python", "-m", "app.meters"]
+    healthcheck:
+      disable: true # У эмулятора нет HTTP-сервера для проверки из общего образа.
+    environment:
+      GRID_URL: http://web:8000
+      METER_TOKEN: ${METER_TOKEN:?задайте METER_TOKEN в файле .env}
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 64m
+    networks: [internal]
+    depends_on: [web]
+    restart: unless-stopped
+
+networks:
+  city:
+    external: true    # общая сеть города: docker network create city
+  internal: {}
+
+volumes:
+  data: {}
