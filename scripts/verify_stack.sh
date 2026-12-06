@@ -50,7 +50,10 @@ test "$attempt" -lt 100
 echo 'PASS actual Keycloak discovery'
 password=$(sed -n 's/^CITY_TEST_PASSWORD=//p' .env)
 dc stop meters
-dc exec -T -e "LAB_PASSWORD=$password" web python -u - < scripts/runtime_probe.py
+export NODE_PATH=/tmp/grid-screens/node_modules
+LAB_PASSWORD="$password" node scripts/capture_screens.cjs login
+dc exec -T web sh -c 'cat > /tmp/grid-browser-sessions.json' < /tmp/grid-browser-sessions.json
+dc exec -T -e LAB_COOKIE_FILE=/tmp/grid-browser-sessions.json web python -u - < scripts/runtime_probe.py
 dc start meters
 echo '=== LIVE_NATS_AND_SOC ==='
 for attempt in $(seq 1 30); do
@@ -62,5 +65,6 @@ done
 test "$attempt" -lt 30
 echo "PASS SOC: grid logs=$logs; grid_alarm alerts=$alerts"
 dc exec -T web python -c 'import sqlite3; d=sqlite3.connect("/data/grid.sqlite"); n=d.execute("SELECT count(*) FROM soc_incidents").fetchone()[0]; print("Grid received SOC incidents:",n); assert n>0'
+LAB_PASSWORD="$password" node scripts/capture_screens.cjs evidence
 dc ps
 echo 'STACK_VERIFICATION_SUCCESS'

@@ -1,5 +1,6 @@
 """Exercise the local lab through real Keycloak login and HTTP routes."""
 import html
+import json
 import os
 import re
 import sqlite3
@@ -18,6 +19,15 @@ def csrf(response):
 def login(username):
     client = requests.Session()
     client.trust_env = False
+    cookie_file = os.environ.get("LAB_COOKIE_FILE")
+    if cookie_file:
+        with open(cookie_file, encoding="utf-8") as stream:
+            browser_sessions = json.load(stream)
+        for cookie in browser_sessions[username]:
+            client.cookies.set(cookie["name"], cookie["value"], domain=cookie["domain"], path=cookie["path"], secure=cookie.get("secure", False))
+        assert client.get(base + "/", timeout=20).status_code == 200
+        print(f"PASS authenticated session from real Chromium/Keycloak login: {username}", flush=True)
+        return client
     page = client.get(base + "/auth/login", timeout=60)
     assert page.status_code == 200, f"OIDC login page: {page.status_code}"
     form = re.search(r'<form\b[^>]*\baction="([^"]+)"', page.text)
