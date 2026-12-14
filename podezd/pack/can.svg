@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 110">
+ <defs>
+  <linearGradient id="can">
+   <stop stop-color="#6f685c"/><stop offset=".14" stop-color="#cec8b6"/><stop offset=".26" stop-color="#f8efdc"/><stop offset=".61" stop-color="#b5ac99"/><stop offset=".83" stop-color="#696153"/><stop offset=".94" stop-color="#ada590"/><stop offset="1" stop-color="#655f53"/>
+  </linearGradient>
+  <linearGradient id="shade">
+   <stop stop-color="#160e08" stop-opacity=".66"/><stop offset=".23" stop-color="#fff5c8" stop-opacity=".21"/><stop offset=".5" stop-color="#fff7bf" stop-opacity=".06"/><stop offset=".94" stop-color="#29140c" stop-opacity=".57"/><stop offset="1" stop-color="#311405" stop-opacity=".44"/>
+  </linearGradient>
+ </defs>
+ <path fill="url(#can)" d="M7 23H93V91C93 109 7 109 7 91Z" stroke="#241f19" stroke-width="2"/>
+ <path fill="#a72a1e" d="M7 28Q50 44 93 28V86Q50 102 7 86Z"/>
+ <path fill="#ebd5a5" d="M7 40Q50 55 93 40V78Q50 93 7 78Z"/>
+ <path fill="#aa2518" d="M7 44Q50 59 93 44V48Q50 63 7 48ZM7 72Q50 87 93 72V75Q50 90 7 75Z"/>
+ <g fill="#f3d9a8">
+  <path d="M19 36L24 42L30 38L29 45L17 43ZM81 36L76 42L70 38L71 45L83 43Z"/>
+  <path d="M50 35L52 39H57L53 42L55 47L50 44L45 47L47 42L43 39H48Z"/>
+ </g>
+ <text x="50" y="71" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="15" textLength="81" lengthAdjust="spacingAndGlyphs" fill="#441d15">ТУШЁНКА</text>
+ <path fill="url(#shade)" d="M7 21H93V86Q50 102 7 86Z"/>
+ <path d="M7 91Q50 108 93 91" stroke="#554f43" stroke-width="2" fill="none"/>
+ <ellipse cx="50" cy="21" rx="43" ry="13" fill="#a19c8f" stroke="#ded7c3" stroke-width="3"/>
+ <ellipse cx="50" cy="21" rx="37" ry="9" stroke="#49493e" stroke-width="2" fill="url(#can)"/>
+ <ellipse cx="52" cy="21" rx="26" ry="6" stroke="#7b7465" stroke-width="2" fill="none"/>
+ <path d="M50 18Q71 14 71 20T50 24Z" fill="#4a443b" stroke="#e5decc" stroke-width="3"/>
+ <path fill="#fce2be" d="M20 32L22 32L23 82L20 77ZM23 86L25 88V93H22Z" opacity=".35"/>
+</svg>

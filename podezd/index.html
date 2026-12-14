@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101411">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Подъезд">
+  <link rel="manifest" href="./game.webmanifest">
+  <link rel="apple-touch-icon" href="./icons/podezd-180.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/podezd-192.png">
+  <title>Подъезд</title>
+  <script type="module" crossorigin src="./assets/index-Bteu6S6U.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BUSGZtLY.css">
+</head>
+<body>
+  <div id="world"></div>
+  <div class="grade" aria-hidden="true"></div>
+  <div id="hide-curtain" aria-hidden="true" hidden></div>
+  <div id="blackout" aria-hidden="true"></div>
+  <main id="overlay" data-kind="menu" data-page="home">
+    <button id="screen-mode" type="button" aria-label="На весь экран" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg>
+    </button>
+    <section id="home" aria-labelledby="title">
+      <h1 id="title">
+        <span id="heading">Подъезд</span>
+        <span class="wordmark" aria-hidden="true">
+          <img width="1548" height="494" src="./menu/title.png" alt="" fetchpriority="high">
+          <img width="1548" height="494" src="./menu/rat.png" alt="">
+        </span>
+      </h1>
+      <p id="subtitle"></p>
+      <nav class="actions" aria-label="Меню">
+        <button id="action" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 3.2 20.7 12 5.5 20.8Z" fill="currentColor"/></svg><span>Начать игру</span></button>
+        <button id="restore" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V3h15v17M3 21h18M8 21V7l8-2v16M11 14h.1"/></svg>Загрузить сохранение</button>
+        <button id="open-settings" type="button" aria-controls="settings">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 4 .6-2h3.8l.6 2 2.4 1.3 2.2-.5 2 3.5-1.6 1.6v4.2l1.6 1.6-2 3.5-2.2-.5-2.4 1.3-.6 2h-3.8l-.6-2-2.4-1.3-2.2.5-2-3.5 1.6-1.6V9.9L2.9 8.3l2-3.5 2.2.5Z"/><circle cx="12" cy="12" r="3.5"/></svg>
+          Настройки
+        </button>
+        <button id="open-help" type="button" aria-controls="help">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6h10q4 0 5 10c.5 5-3 4-6-1H8c-3 5-6.5 6-6 1Q3 6 7 6ZM6 10.5h4M8 8.5v4M15 11.5h.3M17.6 9h.3"/></svg>
+          Управление
+        </button>
+      </nav>
+      <p class="headphones"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15v-3a9 9 0 0 1 18 0v3M3 13h4v8H5q-2 0-2-2ZM21 13h-4v8h2q2 0 2-2Z"/></svg>Лучше в наушниках</p>
+    </section>
+    <section id="settings" aria-labelledby="settings-heading" hidden>
+      <h2 id="settings-heading">Настройки</h2>
+      <div class="setting">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3ZM16 8a6 6 0 0 1 0 8M19 5a10 10 0 0 1 0 14"/></svg>
+        <label for="volume">Громкость</label><output for="volume"></output>
+        <input type="range" min="0" max="200" value="100" id="volume">
+      </div>
+      <div class="setting">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="2" width="13" height="20" rx="6.5"/><path d="M12 6v3"/></svg>
+        <label for="mouse">Чувствительность мыши</label><output for="mouse"></output>
+        <input type="range" min="25" max="250" value="100" id="mouse">
+      </div>
+      <div class="setting">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a5 5 0 1 1 8-2M10.8 11V6a1.6 1.6 0 0 0-3.2 0v8l-2-1.6c-1.4-1.1-3.3.4-2.2 2L9 21h9l2-7v-2q0-2-3-2l-6.2-1.7"/></svg>
+        <label for="touch-sensitivity">Чувствительность касания</label><output for="touch-sensitivity"></output>
+        <input type="range" min="25" max="250" value="100" id="touch-sensitivity">
+      </div>
+      <div class="setting">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="16" cy="4" r="2"/><path d="M4 10l5-4 5 2 2 4 5-1M13 8l-3 6 5 2 1 6M10 14l-3 5-5 1"/></svg>
+        <span id="run-label">Режим бега</span>
+        <div class="run-options" role="group" aria-labelledby="run-label">
+          <label><input id="hold" type="radio" name="sprint-mode" value="hold"><span>Удерживать</span></label>
+          <label><input id="toggle" type="radio" name="sprint-mode" value="toggle"><span>Переключать</span></label>
+        </div>
+      </div>
+      <div class="options-actions">
+        <button class="back" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 5-7 7 7 7M3 12h18"/></svg>Назад</button>
+        <button id="defaults" type="button">Сбросить настройки</button>
+      </div>
+    </section>
+    <section id="help" aria-labelledby="help-heading" hidden>
+      <h2 id="help-heading">Управление</h2>
+      <div id="controls">
+        <kbd>W A S D</kbd>Ходьба <kbd>Мышь</kbd>Обзор <kbd>Shift</kbd>Бег <kbd>E</kbd>Действие <kbd>F</kbd>Фонарик <kbd>I / B</kbd>Рюкзак <kbd>1–6</kbd>Выбор припаса <kbd>Esc</kbd>Пауза
+      </div>
+      <div id="touch-help">Ведите джойстик слева, чтобы идти. Проведите пальцем справа, чтобы осмотреться.<br><br>Справа внизу — бег и фонарик. Вверху — рюкзак и пауза. Приблизьтесь к предмету и нажмите на подсказку для действия.</div>
+      <button class="back" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 5-7 7 7 7M3 12h18"/></svg>Назад</button>
+    </section>
+  </main>
+  <div id="hud" hidden>
+    <div class="readout">
+      <div id="floor"><span id="floor-label">ЭТАЖ</span><strong id="number">1</strong></div>
+      <div id="vitals">
+        <div><label for="hunger">Голод</label><meter id="hunger" min="0" max="100" low="24" value="100"></meter></div>
+        <div><label for="thirst">Жажда</label><meter id="thirst" min="0" max="100" low="24" value="100"></meter></div>
+      </div>
+    </div>
+    <div id="reticle" aria-hidden="true"></div>
+    <button id="prompt" type="button" hidden><kbd>E</kbd> <span></span></button>
+    <div id="notice" role="status"></div>
+    <button id="bag-button" type="button" aria-label="Открыть рюкзак" aria-controls="backpack" aria-expanded="false">
+      <svg viewBox="0 0 32 32" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+        <path d="M12 6V4Q12 2 14 2H18Q20 2 20 4V6M7 15H4Q2 15 2 17V25Q2 27 5 27H7M25 15H28Q30 15 30 17V25Q30 27 27 27H25"/>
+        <path d="M6 13Q6 6 13 6H19Q26 6 26 13V26Q26 29 23 29H9Q6 29 6 26ZM11 12H21M10 25V19Q10 17 12 17H20Q22 17 22 19V25ZM18 17V20"/>
+      </svg><kbd>I</kbd><span id="bag-count" hidden></span>
+    </button>
+    <button id="sprint" type="button" aria-label="Бег" aria-pressed="false">Бег</button>
+    <button id="flashlight" type="button" aria-label="Фонарик" aria-pressed="false"><span aria-hidden="true"></span></button>
+    <button id="pause" type="button" aria-label="Пауза">Ⅱ</button>
+    <div id="touch" aria-hidden="true"><div id="stick"><i></i></div><div id="look"></div></div>
+  </div>
+  <section id="backpack" hidden role="dialog" aria-modal="true" aria-labelledby="bag-title">
+    <button id="bag-close" type="button" aria-label="Закрыть рюкзак"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4L20 20M20 4L4 20"/></svg></button>
+    <div class="bag-layout">
+      <div class="satchel">
+        <div id="inventory" role="group" aria-label="Ячейки рюкзака"></div>
+      </div>
+      <div class="bag-info">
+        <div class="bag-heading"><h2 id="bag-title">Рюкзак</h2><span id="bag-capacity"></span></div>
+        <div class="bag-vitals">
+          <div class="food-level"><span>Голод</span><strong></strong><div><i></i></div></div>
+          <div class="water-level"><span>Жажда</span><strong></strong><div><i></i></div></div>
+        </div>
+        <div class="bag-detail" aria-live="polite">
+          <h3 id="bag-item"></h3>
+          <p id="bag-description"></p>
+        </div>
+        <button id="bag-use" type="button"><span></span><kbd>E</kbd></button>
+        <div id="bag-keys"><kbd>1–6</kbd> Выбрать <kbd>Esc</kbd> Закрыть</div>
+      </div>
+    </div>
+  </section>
+  <div id="rotate" hidden>
+    <section>
+      <span class="phone-outline" aria-hidden="true"></span>
+      <h2>Поверните телефон</h2>
+      <p>«Подъезд» открывается в горизонтальном положении.</p>
+      <p>Если экран не поворачивается, отключите блокировку ориентации в Пункте управления.</p>
+      <button class="screen-mode" id="rotate-screen-mode" type="button" hidden>На весь экран</button>
+    </section>
+  </div>
+  <dialog id="screen-guide" aria-labelledby="screen-guide-title">
+    <h2 id="screen-guide-title">Игра на весь экран</h2>
+    <p id="screen-guide-text"></p>
+    <button class="screen-mode" id="screen-guide-close" type="button">Понятно</button>
+  </dialog>
+</body>
+</html>
