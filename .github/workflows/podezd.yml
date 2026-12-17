@@ -1,0 +1,18 @@
+name: Publish Windows archive 1.18
+on:
+  push:
+    branches: [package-podezd-1.18]
+    paths: ['archive/chunk*']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          cat archive/chunk* > Podezd-1.18-Windows-x64.zip
+          echo "15ed6a151328bfbcce9f1a8b0443b352a9def9b4153ed9d79be6cfc0bf725bc8  Podezd-1.18-Windows-x64.zip" | sha256sum -c -
+          gh release create podezd-1.18 Podezd-1.18-Windows-x64.zip --target ae401f54ea652f0aa0e556a6bfb4137ca2934f79 --title "Подъезд 1.18 · Windows x64" --notes "Распакуйте ZIP и запустите Podezd.exe." --latest=false
+        env:
+          GH_TOKEN: ${{ github.token }}
