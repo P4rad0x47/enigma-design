@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#17091d">
+<meta name="robots" content="noindex,nofollow,noarchive,noimageindex">
+<meta name="referrer" content="no-referrer">
+<meta property="og:title" content="Для тебя ❤️">
+<meta property="og:description" content="У меня для тебя сюрприз ✨">
+<title>Для тебя ❤️</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E💗%3C/text%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#160920;color:#ffebd4;font-family:system-ui,sans-serif;overflow:hidden}
+main{width:100%;height:100vh;height:100dvh;display:grid;place-items:center;isolation:isolate;overflow:hidden;position:relative}
+main:before{content:'';position:absolute;inset:-10%;background:linear-gradient(#1309249c,#2105158c),url(stars.jpg) center/cover;filter:blur(75px);z-index:-1}
+#frame{height:min(100vh,177.778vw);height:min(100dvh,177.778vw);aspect-ratio:9/16;position:relative}
+video,#last{width:100%;height:100%;position:absolute;inset:0;object-fit:contain;mask-image:linear-gradient(to bottom,transparent,#000 4%,#000 96%,transparent);-webkit-mask-image:linear-gradient(to bottom,transparent,#000 4%,#000 96%,transparent)}
+#last{pointer-events:none}
+@media(min-aspect-ratio: 9/16){video,#last{mask-image:linear-gradient(to right,transparent,#000 3%,#000 97%,transparent);-webkit-mask-image:linear-gradient(to right,transparent,#000 3%,#000 97%,transparent)}}
+button,a{color:inherit;background:#200d21a6;border:1px solid #ffdfb248;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:100px;font:500 15px system-ui;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px;min-height:44px;min-width:44px;padding:0 15px;touch-action:manipulation;-webkit-tap-highlight-color:transparent;text-decoration:none}
+[hidden]{display:none!important}
+button:active{background:#71324d}
+svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+#music{position:absolute;right:max(16px,env(safe-area-inset-right));top:max(14px,env(safe-area-inset-top));padding:0}
+.center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);white-space:nowrap}
+#again{position:absolute;bottom:max(9px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%)}
+#play{font-size:17px;padding:12px 24px;min-height:52px}
+#status{position:absolute;z-index:2;inset:0;text-align:center;padding:65% 5% 0;background:#190a2099;font:italic 24px Georgia,serif;pointer-events:none}</style>
+</head>
+<body>
+<main>
+<div id="frame"><div id="status" role="status">Загружаю открытку…</div>
+<video playsinline webkit-playsinline autoplay muted preload="auto" poster="stars.jpg" aria-label="Видеооткрытка"></video>
+<img hidden id="last" alt="Приглашение">
+</div>
+<button hidden id="music" aria-label="Включить музыку"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path id="off" d="m16 10 5 5m0-5-5 5"/><path id="on" style="display:none" d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg></button>
+<button class="center" hidden id="play"><svg viewBox="0 0 24 24"><path d="M6 4v16l13-8Z" fill="currentColor"/></svg>Открыть со звуком</button>
+<button hidden id="again"><svg viewBox="0 0 24 24"><path d="M4 10a8.3 8.3 0 1 1 1.5 7M4 4v6h6"/></svg>Ещё раз</button>
+<a class="center" hidden >Открыть видео ❤️</a>
+</main>
+<script>
+const $=q=>document.querySelector(q),v=$('video'),music=$('#music'),play=$('#play'),again=$('#again'),last=$('#last');
+function mute(value){
+ v.muted=value;
+ music.setAttribute('aria-label',value?'Включить музыку':'Выключить музыку');
+ $('#off').style.display=value?'':'none';
+ $('#on').style.display=value?'none':'';
+}
+function fail(){play.hidden=again.hidden=music.hidden=true;$('a').hidden=false}
+function promptPlay(){if(!v.ended&&v.paused&&!v.error){play.hidden=false;music.hidden=true;play.lastChild.textContent=v.currentTime>0?'Продолжить':'Открыть со звуком'}}
+function start(){if(v.error){fail();return}v.play().catch(promptPlay)}
+v.addEventListener('playing',()=>{last.hidden=again.hidden=play.hidden=true;music.hidden=false});
+v.addEventListener('ended',()=>{last.hidden=again.hidden=false;music.hidden=play.hidden=true});
+v.addEventListener('error',fail);
+v.addEventListener('pause',()=>{if(v.currentTime<v.duration-.1)promptPlay()});
+music.onclick=()=>{mute(!v.muted);if(v.paused)start()};
+play.onclick=()=>{if(v.currentTime<.2)mute(false);start()};
+again.onclick=()=>{v.currentTime=0;mute(false);start()};
+v.onclick=()=>{if(v.ended)return;if(v.paused)play.click();else v.pause()};
+
+async function loadCard(){
+ const status=$('#status');
+ const token=location.hash.slice(1);
+ if(!/^[A-Za-z0-9_-]{22}$/.test(token)){status.textContent='Открой полную ссылку из сообщения ❤️';return}
+ try{
+ const raw=Uint8Array.from(atob(token.replaceAll('-','+').replaceAll('_','/')+'=='),c=>c.charCodeAt(0));
+ const key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
+ const count=12;
+ let done=0;
+ const parts=await Promise.all(Array.from({length:count},async(_,i)=>{
+ const response=await fetch('s'+i+'.bin');
+ if(!response.ok)throw Error('load');
+ const bytes=await response.arrayBuffer();
+ status.textContent='Загружаю открытку… '+Math.round(++done/count*100)+'%';
+ return bytes;
+ }));
+ const data=new Uint8Array(await new Blob(parts).arrayBuffer());
+ const unpacked=await crypto.subtle.decrypt({name:'AES-GCM',iv:data.slice(0,12)},key,data.subarray(12));
+ const split=4+new DataView(unpacked).getUint32(0);
+ last.src=URL.createObjectURL(new Blob([unpacked.slice(4,split)],{type:'image/jpeg'}));
+ const url=URL.createObjectURL(new Blob([unpacked.slice(split)],{type:'video/mp4'}));
+ $('a').href=url;
+ mute(true);v.src=url;status.hidden=true;start();setTimeout(promptPlay,1800);
+ }catch(e){status.textContent='Не удалось открыть. Проверь ссылку и обнови страницу.'}
+}
+loadCard();
+</script>
+</body></html>
